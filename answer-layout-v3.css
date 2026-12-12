@@ -1,0 +1,48 @@
+/* Fixed answer cards, adjustable via the generated OBS URL. */
+body.overlay #app > .stage > :is(.cards,.singleBoard) {
+  display:grid!important;
+  grid-template-columns:repeat(var(--gb-layout-cols,4),minmax(0,1fr))!important;
+  width:min(100%,var(--gb-layout-grid,1076px))!important;
+  max-width:none!important;
+  margin:0!important;
+  gap:var(--gb-layout-gap,12px)!important;
+  flex:0 0 auto!important;
+  align-content:start!important; align-items:start!important;
+  justify-items:stretch!important;
+}
+body.overlay #app > .stage > .singleBoard {
+  grid-template-columns:minmax(0,1fr)!important;
+  width:min(100%,var(--gb-layout-card,260px))!important;
+}
+body.overlay #app > .stage > :is(.cards,.singleBoard) > .answerCard {
+  display:grid!important; grid-template-rows:1.5em auto 1.5em!important;
+  align-items:center; align-content:start; min-width:0; width:100%;
+  padding:clamp(4px,calc(var(--gb-layout-card,260px)*.025),16px);
+  font-size:clamp(10px,calc(var(--gb-layout-card,260px)*.045),28px);
+}
+body.overlay #app > .stage > :is(.cards,.singleBoard) > .answerCard > .row {
+  height:1.5em; min-width:0; flex-wrap:nowrap; overflow:hidden;
+}
+body.overlay #app > .stage > :is(.cards,.singleBoard) > .answerCard > .board {
+  width:100%; height:auto; min-height:0; max-height:none!important; aspect-ratio:16/9;
+  margin:4px 0; overflow:hidden; position:relative;
+}
+body.overlay #app > .stage > :is(.cards,.singleBoard) .board canvas {
+  position:absolute; inset:0; width:100%; height:100%; display:block;
+}
+body.overlay #app > .stage > :is(.cards,.singleBoard) :is(.name,.badgeResult) {font-size:1em;line-height:1.2;}
+body.overlay #app > .stage > :is(.cards,.singleBoard) .scoreLine {font-size:.85em;white-space:nowrap;}
+body.overlay #app > .stage > :is(.cards,.singleBoard) .hiddenText {font-size:1em;}
+body.overlay #app > .stage > :is(.cards,.singleBoard) > .answerCard:not(:has(.badgeResult))::after {content:'';display:block;height:1.5em;}
+body.overlay #app > .stage > :is(.cards,.singleBoard) > .empty {grid-column:1/-1;}
+body.overlay #app > .stage {align-items:stretch;justify-content:flex-start;}
+.gb-layout-settings{margin:12px 0;padding:12px;border:1px solid var(--line,#344158);border-radius:10px;min-width:0;}
+.gb-layout-settings summary{cursor:pointer; font-weight:700;}
+.gb-layout-settings label{margin-top:10px;}
+.gb-layout-settings input[type=range]{width:100%;display:block;}
+.gb-layout-settings select{width:100%;}
+.gb-layout-settings .gb-layout-url{width:100%;margin:8px 0;font-size:.75rem;}
+.gb-layout-settings .gb-layout-preview{width:100%;height:105px;background:#0c1220;overflow:hidden;position:relative;border:1px solid #344158;border-radius:6px;}
+.gb-layout-settings .gb-preview-grid{display:grid;position:absolute;left:4px;top:4px;align-items:start;}
+.gb-layout-settings .gb-preview-card{background:#27364d;border:1px solid #65728a;border-radius:2px;padding:2px;min-width:0;color:#fff;font-size:7px;overflow:hidden;}
+.gb-layout-settings .gb-preview-card i{display:block;aspect-ratio:16/9;background:#fff;margin:2px 0;}
