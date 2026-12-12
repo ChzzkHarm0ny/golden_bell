@@ -1,0 +1,1 @@
+GitHub 저장소 최상위에 index.html과 answer-layout-v2.css 업로드. 기존 style.css, app.js, store.js, firebase-config.js, 보안 규칙 유지. OBS 브라우저 소스 속성에서 현재 페이지 캐시 새로고침 또는 주소 끝에 &layout=2 추가. 개인 OBS도 전체 화면과 동일한 4열 카드 크기 적용.

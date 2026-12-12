@@ -1,0 +1,125 @@
+/* GoldenBell fixed answer-card layout: append-only, auth/game logic unchanged. */
+#hostCards, #publicAnswers {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-content: start;
+  align-items: start;
+}
+#hostCards > .answerCard, #publicAnswers > .answerCard,
+.overlay .stage > .cards > .answerCard {
+  display: grid;
+  grid-template-rows: minmax(1.5em, auto) auto minmax(2.5rem, auto);
+  align-content: start;
+  align-items: center;
+  min-width: 0;
+}
+#hostCards > .answerCard > .row, #publicAnswers > .answerCard > .row,
+.overlay .stage > .cards > .answerCard > .row {
+  flex-wrap: nowrap;
+}
+#hostCards > .empty, #publicAnswers > .empty,
+#publicAnswers > .panel.green, .overlay .stage > .cards > .empty {
+  grid-column: 1 / -1;
+}
+/* OBS: keep four columns at any participant count; unused slots stay empty. */
+.overlay .stage > .cards {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(100%, 1280px, 88vh);
+  margin-inline: auto;
+  gap: clamp(5px, .6vw, 12px);
+  flex: 0 0 auto;
+  align-content: start;
+  align-items: start;
+}
+.overlay .stage > .cards > .answerCard {
+  padding: clamp(5px, .5vw, 10px);
+  grid-template-rows: minmax(1.5em, auto) auto minmax(1.5em, auto);
+  font-size: clamp(11px, 1.6vh, 20px);
+}
+.overlay .stage > .cards .name { font-size: clamp(11px, 1.7vh, 22px); }
+.overlay .stage > .cards .scoreLine { font-size: clamp(10px, 1.3vh, 18px); white-space: nowrap; }
+.overlay .stage > .cards .badgeResult { font-size: clamp(11px, 1.7vh, 22px); }
+.overlay .stage > .cards .board { margin: clamp(3px, .4vh, 6px) 0; }
+@media (max-width: 1250px) { #hostCards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 950px) { #hostCards, #publicAnswers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Compact heading for the fixed four-column OBS view. */
+.overlay main:has(.stage > .cards) { padding: 1.4vh 2vw; }
+.overlay .stage:has(> .cards) > .question { font-size: clamp(18px, 2.5vh, 36px); }
+.overlay .stage:has(> .cards) .stageTitle strong { font-size: clamp(20px, 3.5vh, 45px); }
+.overlay .stage:has(> .cards) .stageTitle .clock { font-size: clamp(20px, 3vh, 40px); }
+.overlay .stage:has(> .cards) > .panel.question { padding: 8px; }
+
+/* OBS override v2: the same four fixed tracks for full and single-player sources. */
+body.overlay #app > .stage {
+  --gb-answer-grid-width: min(100%, 1280px, 88vh);
+  --gb-answer-gap: clamp(5px, .6vw, 12px);
+  align-items: stretch;
+  justify-content: flex-start;
+}
+body.overlay #app > .stage > :is(.cards, .singleBoard) {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  grid-auto-rows: max-content;
+  width: var(--gb-answer-grid-width) !important;
+  max-width: none !important;
+  margin: 0 auto !important;
+  gap: var(--gb-answer-gap) !important;
+  flex: 0 0 auto !important;
+  align-content: start !important;
+  align-items: start !important;
+  justify-items: stretch;
+}
+body.overlay #app > .stage > :is(.cards, .singleBoard) > .answerCard {
+  display: grid;
+  grid-template-rows: 1.5em auto 1.5em;
+  align-content: start;
+  align-items: center;
+  min-width: 0;
+  width: 100%;
+  padding: clamp(5px, .5vw, 10px);
+  font-size: clamp(11px, 1.6vh, 20px);
+}
+body.overlay #app > .stage > :is(.cards, .singleBoard) > .answerCard > .row {
+  min-width: 0;
+  flex-wrap: nowrap;
+  height: 1.5em;
+  overflow: hidden;
+}
+body.overlay #app > .stage > :is(.cards, .singleBoard) > .answerCard > .board {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  aspect-ratio: 16 / 9;
+  margin: clamp(3px, .4vh, 6px) 0;
+  overflow: hidden;
+  position: relative;
+}
+body.overlay #app > .stage > :is(.cards, .singleBoard) .board canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+body.overlay #app > .stage > :is(.cards, .singleBoard) .name,
+body.overlay #app > .stage > :is(.cards, .singleBoard) .badgeResult {
+  font-size: clamp(11px, 1.7vh, 22px);
+  line-height: 1.2;
+}
+body.overlay #app > .stage > :is(.cards, .singleBoard) .scoreLine {
+  font-size: clamp(10px, 1.3vh, 18px);
+  white-space: nowrap;
+}
+body.overlay #app > .stage > :is(.cards, .singleBoard) > .answerCard:not(:has(.badgeResult))::after {
+  content: '';
+  display: block;
+  height: 1.5em;
+}
+body.overlay #app > .stage > :is(.cards, .singleBoard) > .empty {
+  grid-column: 1 / -1;
+}
+body.overlay #app:has(> .stage > :is(.cards, .singleBoard)) { padding: 1.4vh 2vw; }
+body.overlay #app > .stage:has(> :is(.cards, .singleBoard)) > .question { font-size: clamp(18px, 2.5vh, 36px); }
+body.overlay #app > .stage:has(> :is(.cards, .singleBoard)) .stageTitle strong { font-size: clamp(20px, 3.5vh, 45px); }
+body.overlay #app > .stage:has(> :is(.cards, .singleBoard)) .stageTitle .clock { font-size: clamp(20px, 3vh, 40px); }
+body.overlay #app > .stage:has(> :is(.cards, .singleBoard)) > .panel.question { padding: 8px; }
