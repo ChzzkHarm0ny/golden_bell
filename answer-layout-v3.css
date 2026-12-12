@@ -46,3 +46,5 @@ body.overlay #app > .stage {align-items:stretch;justify-content:flex-start;}
 .gb-layout-settings .gb-preview-grid{display:grid;position:absolute;left:4px;top:4px;align-items:start;}
 .gb-layout-settings .gb-preview-card{background:#27364d;border:1px solid #65728a;border-radius:2px;padding:2px;min-width:0;color:#fff;font-size:7px;overflow:hidden;}
 .gb-layout-settings .gb-preview-card i{display:block;aspect-ratio:16/9;background:#fff;margin:2px 0;}
+
+.chzzk-login{background:#00ffa3;color:#09251b;border-color:#00ffa3;font-weight:800}.chzzk-login:hover{background:#23e5a1}.chzzk-login:focus-visible{outline:2px solid white;outline-offset:3px}
