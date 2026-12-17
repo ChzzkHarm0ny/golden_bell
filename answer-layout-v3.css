@@ -48,3 +48,13 @@ body.overlay #app > .stage {align-items:stretch;justify-content:flex-start;}
 .gb-layout-settings .gb-preview-card i{display:block;aspect-ratio:16/9;background:#fff;margin:2px 0;}
 
 .chzzk-login{background:#00ffa3;color:#09251b;border-color:#00ffa3;font-weight:800}.chzzk-login:hover{background:#23e5a1}.chzzk-login:focus-visible{outline:2px solid white;outline-offset:3px}
+
+html:not(.gb-manual-width) body.overlay #app > .stage > .cards {width:100%!important;grid-template-columns:repeat(var(--gb-layout-cols,4),minmax(0,1fr))!important;}
+.gb-question-only,.gb-finale{min-height:90vh;display:flex!important;flex-direction:column;align-items:center!important;justify-content:center!important;text-align:center;gap:2vh;}
+.gb-question-only .question{font-size:clamp(28px,4vw,90px);line-height:1.25;}
+.gb-question-only .questionImage{max-width:90%;max-height:60vh;object-fit:contain;}
+.gb-winners{text-align:center;width:100%;padding:2vh;grid-column:1/-1;}
+.gb-trophy{font-size:clamp(48px,10vw,150px);animation:gb-pop .6s ease-out;}
+.gb-winner-name{font-size:clamp(24px,5vw,90px);color:#eacb76;font-weight:bold;}
+.gb-winner-name span{font-size:.6em;}
+@keyframes gb-pop{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
